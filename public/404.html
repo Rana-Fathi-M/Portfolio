@@ -1,0 +1,9 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Rana Fathi</title>
+<script>
+  // Old addresses (/work, /me, /contact) now live on one page.
+  var to = { work: '#work', me: '#about', contact: '#contact' }[location.pathname.replace(/\/+$/, '').split('/').pop()] || '';
+  location.replace('/Portfolio/' + to);
+</script>
+<p><a href="/Portfolio/">Go to the portfolio</a></p>
