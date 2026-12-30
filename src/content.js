@@ -4,7 +4,7 @@ export const email = 'rana.fathi.rana@gmail.com';
 export const linkedin = 'https://www.linkedin.com/in/rana-fathi-059ba425a';
 export const github = 'https://github.com/Rana-Fathi-M';
 
-// `shot` is what stands in the sea in the 3D scene: a real screenshot where the
+// `shot` is what fills the screen in the 3D scene: a real screenshot where the
 // homepage is public, a drawn poster where the product sits behind a login.
 export const projects = [
   {
@@ -53,17 +53,17 @@ export const more = [
 
 export const craft = [
   {
-    verb: 'Design', title: 'It starts as a drawing.',
+    verb: 'Design', title: 'First, I draw it.',
     text: 'I work out the flow, the layout and the details before any code exists, so the hard questions get answered while they are still cheap.',
     skills: ['UI/UX design', 'Responsive layout', 'Web animation', 'Product thinking'],
   },
   {
-    verb: 'Build', title: 'Then it goes up, piece by piece.',
+    verb: 'Build', title: 'Then I write it.',
     text: 'The person who drew the screen also writes it, along with the API and the database underneath. Nothing gets lost in a handoff.',
     skills: ['React', 'Next.js', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'HTML5 and CSS3', 'Node.js', 'NestJS', 'REST APIs', 'Database design', 'Authentication'],
   },
   {
-    verb: 'Ship', title: 'Then the light goes on.',
+    verb: 'Ship', title: 'Then I ship it.',
     text: 'Containers, clusters and cloud, so the product is live, stays up, and is ready for more people than it had yesterday.',
     skills: ['Docker', 'Kubernetes', 'AWS', 'Vercel', 'Render'],
   },

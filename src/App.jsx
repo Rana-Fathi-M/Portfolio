@@ -6,7 +6,7 @@ const base = import.meta.env.BASE_URL;
 const ext = { target: '_blank', rel: 'noreferrer' };
 
 export default function App() {
-  const { canvas, mode } = useVoyage();
+  const { canvas, mode, enter } = useVoyage();
   return (
     <div className={`page ${mode}`}>
       <a className="skip" href="#work">Skip to the work</a>
@@ -18,7 +18,7 @@ export default function App() {
         <Work />
         <Path />
         <About />
-        <Contact />
+        <Contact onSend={() => enter.current()} />
       </main>
     </div>
   );
@@ -27,14 +27,14 @@ export default function App() {
 function Nav() {
   return (
     <header className="nav">
-      <a className="mark" href="#home" aria-label="Rana Fathi, back to the top" lang="ar">رنا</a>
+      <a className="mark" href="#home" aria-label="Rana Fathi, back to the top">&lt;rana /&gt;</a>
       <nav aria-label="Main">
         <a href="#skills">Skills</a>
         <a href="#work">Work</a>
         <a href="#about">About</a>
         <a className="talk" href="#contact">Let’s talk</a>
       </nav>
-      <span className="clock" aria-hidden="true">17:48</span>
+      <span className="line" aria-hidden="true">Ln 1</span>
     </header>
   );
 }
@@ -44,9 +44,9 @@ function Hero() {
     <section id="home" className="hero">
       <h1>Rana Fathi</h1>
       <div className="hero-foot">
-        <p className="lead">I design products, then I build them.</p>
+        <p className="lead">I design it, then I code it.</p>
         <div>
-          <p>React and Node developer and UI/UX designer in Alexandria, Egypt.</p>
+          <p>I’m a React and Node developer and a UI/UX designer. Go on, press a key.</p>
           <p className="actions">
             <a className="btn" href="#work">See the work</a>
             <a className="btn quiet" href="#contact">Get in touch</a>
@@ -164,10 +164,11 @@ function About() {
   );
 }
 
-function Contact() {
+function Contact({ onSend }) {
   const [copied, setCopied] = useState(false);
   const send = (e) => {
     e.preventDefault();
+    onSend();
     const d = new FormData(e.currentTarget);
     const q = (s) => encodeURIComponent(s);
     window.location.href = `mailto:${email}?subject=${q(`Project enquiry from ${d.get('name')}`)}&body=${q(`${d.get('message')}\n\n${d.get('name')}`)}`;
@@ -179,7 +180,7 @@ function Contact() {
     <section id="contact" className="contact">
       <div className="wrap">
         <div>
-          <h2 className="big">Good morning. What are we building?</h2>
+          <h2 className="big">Your idea is one Enter away.</h2>
           <form onSubmit={send}>
             <label htmlFor="name">Your name</label>
             <input id="name" name="name" autoComplete="name" required />
@@ -194,7 +195,7 @@ function Contact() {
         <button type="button" onClick={copy} aria-live="polite">{copied ? 'Email copied' : email}</button>
         <a href={linkedin} {...ext}>LinkedIn</a>
         <a href={github} {...ext}>GitHub</a>
-        <span>© {new Date().getFullYear()} Rana Fathi, Alexandria</span>
+        <span>© {new Date().getFullYear()} Rana Fathi</span>
       </footer>
     </section>
   );

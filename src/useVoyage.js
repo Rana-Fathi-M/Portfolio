@@ -5,16 +5,17 @@ import { projects } from './content.js';
 const SCENES = ['home', 'skills', 'work', 'path', 'about', 'contact'];
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
-/* Ties page scroll to the 3D world. The page works on its own if WebGL doesn't. */
+/* Ties page scroll to the 3D blocks. The page works on its own if WebGL doesn't. */
 export function useVoyage() {
   const canvas = useRef(null);
+  const enter = useRef(() => {});
   const [mode, setMode] = useState('loading'); // loading | live | flat
 
   useEffect(() => {
     const root = document.documentElement;
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let world, dead = false, lenis, raf = 0, tops = [], cards = [], max = 1, first = true, lastY = 0;
-    const clock = document.querySelector('.clock');
+    const line = document.querySelector('.line');
 
     const measure = () => {
       const y = window.scrollY;
@@ -39,12 +40,10 @@ export function useVoyage() {
         c.el.style.opacity = o;
         c.el.style.visibility = o ? 'visible' : 'hidden';
       });
-      root.classList.toggle('is-dawn', t > 4.62);
       // Long reading sections get the full screen; scrolling up brings the menu back.
       if (Math.abs(y - lastY) > 4) { root.classList.toggle('nav-away', y > lastY && t > 2.98 && t < 4.95); lastY = y; }
       else if (t >= 4.95) root.classList.remove('nav-away');
-      const mins = Math.round(17 * 60 + 48 + (t / 5) * (12 * 60 + 24)) % 1440;
-      if (clock) clock.textContent = `${String(Math.floor(mins / 60)).padStart(2, '0')}:${String(mins % 60).padStart(2, '0')}`;
+      if (line) line.textContent = `Ln ${1 + Math.round((y / max) * 2026)}`;
       world?.scrollTo(t, p, first);
       first = false;
     };
@@ -61,9 +60,10 @@ export function useVoyage() {
       raf = requestAnimationFrame(loop);
     }
 
-    import('./three/world.js').then(({ createWorld }) => {
-      if (dead) return;
-      world = createWorld(canvas.current, projects.map((p) => p.shot), { still });
+    import('./three/world.js').then(({ createWorld }) => (dead ? null : createWorld(canvas.current, projects.map((p) => p.shot), { still }))).then((made) => {
+      if (dead) { made?.dispose(); return; }
+      world = made;
+      enter.current = () => world.enter();
       first = true;
       read();
       setMode('live');
@@ -86,5 +86,5 @@ export function useVoyage() {
     };
   }, []);
 
-  return { canvas, mode };
+  return { canvas, mode, enter };
 }
